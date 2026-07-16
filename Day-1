@@ -22,3 +22,31 @@ class Main {
         
     }
 }
+
+
+Here I am using List inplace of Array Both The question is same . it's two sum 
+
+import java.util.*;
+class Main {
+    public static List<Integer> tosum(List<Integer> nums, int target)
+{
+    Map<Integer,Integer> map= new HashMap<>();
+    for (int i=0;i<nums.size();i++){
+        int chk =target - nums.get(i);
+        if(map.containsKey(chk)){
+            return Arrays.asList(map.get(chk),i);
+        }
+            map.put(nums.get(i),i);
+    
+    
+    }
+    return new ArrayList<>();
+}
+    public static void main(String[] args) {
+        List<Integer> nums = Arrays.asList(2,3,4,1,5);
+        int target =8;
+        List<Integer> ans= tosum(nums, target);
+        System.out.println(ans);
+        
+    }
+}
